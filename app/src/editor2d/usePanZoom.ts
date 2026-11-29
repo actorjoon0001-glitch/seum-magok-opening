@@ -16,6 +16,8 @@ export function usePanZoom(containerRef: React.RefObject<HTMLElement>, fitTarget
   const dragged = useRef(false);
   const downAt = useRef<{ x: number; y: number } | null>(null);
   const fitted = useRef(false);
+  /** 사용자가 직접 이동·확대했는지 — 안 했으면 크기가 바뀔 때 다시 맞춘다 */
+  const userMoved = useRef(false);
 
   // 컨테이너 크기 추적
   useEffect(() => {
@@ -33,13 +35,15 @@ export function usePanZoom(containerRef: React.RefObject<HTMLElement>, fitTarget
     if (fitTarget && size.width > 0) setViewport(fitRect(fitTarget, size.width, size.height, 24));
   }, [fitTarget, size.width, size.height]);
 
-  // 처음 크기가 잡히면 한 번 맞춤
+  // 처음 크기가 잡히면 맞춤, 이후에도 사용자가 손대기 전에는 크기 변화에 맞춤
   useEffect(() => {
-    if (!fitted.current && size.width > 0 && fitTarget) {
+    if (size.width > 0 && fitTarget && (!fitted.current || !userMoved.current)) {
       fitted.current = true;
       fit();
     }
-  }, [fit, size.width, fitTarget]);
+    // fitTarget 변화(방 편집)로는 다시 맞추지 않는다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [size.width, size.height]);
 
   // 휠 확대/축소 (passive: false 필요해서 직접 등록)
   useEffect(() => {
@@ -49,6 +53,7 @@ export function usePanZoom(containerRef: React.RefObject<HTMLElement>, fitTarget
       e.preventDefault();
       const rect = el.getBoundingClientRect();
       const factor = Math.exp(-e.deltaY * 0.0015);
+      userMoved.current = true;
       setViewport((v) => zoomAt(v, e.clientX - rect.left, e.clientY - rect.top, factor));
     };
     el.addEventListener('wheel', onWheel, { passive: false });
@@ -76,6 +81,7 @@ export function usePanZoom(containerRef: React.RefObject<HTMLElement>, fitTarget
         dragged.current = true;
         (e.currentTarget as Element).setPointerCapture(e.pointerId);
       }
+      userMoved.current = true;
       if (map.size === 1) {
         setViewport((v) => panBy(v, e.clientX - prev.x, e.clientY - prev.y));
       } else if (map.size === 2) {
@@ -108,7 +114,7 @@ export function usePanZoom(containerRef: React.RefObject<HTMLElement>, fitTarget
     fit,
     /** 직전 포인터 동작이 드래그였으면 true (클릭 무시용) */
     wasDrag: () => dragged.current,
-    zoomBy: (factor: number) => setViewport((v) => zoomAt(v, size.width / 2, size.height / 2, factor)),
+    zoomBy: (factor: number) => (userMoved.current = true) && setViewport((v) => zoomAt(v, size.width / 2, size.height / 2, factor)),
     handlers: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp },
   };
 }

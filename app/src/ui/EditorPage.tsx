@@ -23,6 +23,7 @@ export function EditorPage() {
           {viewMode !== '3d' && (
             <div className="stage-pane">
               <PlanCanvas />
+              <AreaBar />
             </div>
           )}
           {viewMode !== '2d' && (
@@ -30,9 +31,9 @@ export function EditorPage() {
               <Suspense fallback={<div className="viewer-loading">3D 준비 중…</div>}>
                 <Viewer3D />
               </Suspense>
+              {viewMode === '3d' && <AreaBar className="in-3d" />}
             </div>
           )}
-          <AreaBar />
           <Toast />
         </main>
         <PropertiesPanel />

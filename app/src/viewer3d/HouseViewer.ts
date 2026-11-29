@@ -41,6 +41,8 @@ export class HouseViewer {
   private clock = new THREE.Clock();
   private needsRender = true;
   private framed = false;
+  /** 사용자가 시점을 돌렸는지 — 안 돌렸으면 창 크기 변화에 맞춰 다시 잡는다 */
+  private userOrbited = false;
 
   // 걷기 상태
   private keys = new Set<string>();
@@ -93,6 +95,7 @@ export class HouseViewer {
     this.controls.minDistance = 2;
     this.controls.maxDistance = 80;
     this.controls.addEventListener('change', () => (this.needsRender = true));
+    this.controls.addEventListener('start', () => (this.userOrbited = true));
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(container);
@@ -138,9 +141,11 @@ export class HouseViewer {
   /** 집 전체가 보이게 (남동쪽 위에서) */
   frame() {
     if (!this.model) return;
+    this.userOrbited = false;
     const center = this.model.bounds.getCenter(new THREE.Vector3());
     const size = this.model.bounds.getSize(new THREE.Vector3());
-    const r = Math.max(size.x, size.z, 6);
+    // 세로로 긴 화면이면 더 멀리서
+    const r = Math.max(size.x, size.z, 6) * Math.max(1, 1.1 / this.camera.aspect);
     this.controls.target.set(center.x, 1.0, center.z);
     this.camera.position.set(center.x + r * 0.95, r * 0.85, center.z + r * 1.25);
     this.controls.update();
@@ -156,6 +161,7 @@ export class HouseViewer {
     this.controls.target.set(center.x, 0, center.z);
     this.camera.position.set(center.x, r * 1.6, center.z + 0.01);
     this.controls.update();
+    this.userOrbited = true;
     this.needsRender = true;
   }
 
@@ -298,6 +304,7 @@ export class HouseViewer {
     this.renderer.domElement.style.height = '100%';
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    if (this.mode === 'orbit' && !this.userOrbited) this.frame();
     this.needsRender = true;
   }
 
