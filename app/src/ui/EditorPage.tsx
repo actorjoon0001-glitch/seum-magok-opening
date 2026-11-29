@@ -1,6 +1,8 @@
 import { useEditor } from '../state/editorStore';
 import { PlanCanvas } from '../editor2d/PlanCanvas';
-import { Viewer3DPlaceholder } from '../viewer3d/Viewer3DPlaceholder';
+import { lazy, Suspense } from 'react';
+
+const Viewer3D = lazy(() => import('../viewer3d/Viewer3D').then((m) => ({ default: m.Viewer3D })));
 import { TopBar } from './TopBar';
 import { ToolBar } from './ToolBar';
 import { PropertiesPanel } from './PropertiesPanel';
@@ -25,7 +27,9 @@ export function EditorPage() {
           )}
           {viewMode !== '2d' && (
             <div className="stage-pane">
-              <Viewer3DPlaceholder />
+              <Suspense fallback={<div className="viewer-loading">3D 준비 중…</div>}>
+                <Viewer3D />
+              </Suspense>
             </div>
           )}
           <AreaBar />

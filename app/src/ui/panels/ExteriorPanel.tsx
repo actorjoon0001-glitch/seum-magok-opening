@@ -3,6 +3,9 @@ import { ROOF_TYPES, WALL_MATERIALS } from '../../domain/catalog/exterior';
 import type { RoofType, WallMaterial } from '../../domain/types';
 import { ChipGroup } from '../ChipGroup';
 
+/** 지붕 종류를 바꿀 때 기본 경사 */
+const DEFAULT_PITCH: Record<RoofType, number> = { flat: 0, gable: 20, shed: 8 };
+
 export const WALL_COLORS = ['#E8E6E1', '#FFFFFF', '#D8CFC2', '#A9A39A', '#5E6670', '#2F3A45', '#8C5A3C', '#C47A54'];
 export const ROOF_COLORS = ['#3A3F45', '#1F2328', '#6B7078', '#8A4B32', '#2E4A62', '#4F5D4A'];
 
@@ -49,7 +52,7 @@ export function ExteriorPanel() {
       <ChipGroup
         options={ROOF_TYPES.map((r) => ({ value: r.id, label: r.label }))}
         value={exterior.roof.type}
-        onChange={(type: RoofType) => updateRoof({ type })}
+        onChange={(type: RoofType) => updateRoof({ type, pitch: DEFAULT_PITCH[type] })}
         label="지붕 종류"
       />
       {exterior.roof.type !== 'flat' && (
