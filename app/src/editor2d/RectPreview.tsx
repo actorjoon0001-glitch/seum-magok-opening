@@ -1,9 +1,8 @@
-import type { Preview } from './useRoomGestures';
+import type { Rect } from '../domain/types';
 import { formatM2, mm2ToM2 } from '../domain/area';
 
 /** 그리기·이동·크기 조절 중인 사각형 + 실시간 치수 */
-export function RectPreview({ preview, px }: { preview: Preview; px: number }) {
-  const { rect: r, valid } = preview;
+export function RectPreview({ rect: r, valid, px }: { rect: Rect; valid: boolean; px: number }) {
   if (r.w <= 0 || r.h <= 0) return null;
   const color = valid ? 'var(--brand)' : '#d64545';
   const fs = 13 * px;

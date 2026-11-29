@@ -94,3 +94,26 @@ describe('방 추가·수정·삭제', () => {
     expect(next.openWalls).toEqual([]);
   });
 });
+
+describe('방 수정 시 창·가구 따라가기', () => {
+  it('방을 옮기면 그 방 창과 가구가 함께 이동', () => {
+    const p: Plan = {
+      ...planWith(room('A', 0, 0, 3000, 3000)),
+      openings: [{ id: 'o', kind: 'window', subtype: 'slide-window', axis: 'h', line: 0, offset: 1500, width: 1200, height: 1200, sill: 900 }],
+      furniture: [{ id: 'f', kind: 'bed-single', x: 1500, y: 1500, rotation: 0 }],
+    };
+    const res = updateRoom(p, 'A', { x: 1000 });
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.plan.openings[0]).toMatchObject({ line: 0, offset: 2500 });
+    expect(res.plan.furniture[0]).toMatchObject({ x: 2500 });
+  });
+
+  it('방을 지우면 그 방 외벽의 창도 지워진다', () => {
+    const p: Plan = {
+      ...planWith(room('A', 0, 0, 3000, 3000)),
+      openings: [{ id: 'o', kind: 'window', subtype: 'slide-window', axis: 'h', line: 0, offset: 1500, width: 1200, height: 1200, sill: 900 }],
+    };
+    expect(removeRoom(p, 'A').openings).toEqual([]);
+  });
+});

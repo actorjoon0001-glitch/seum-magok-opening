@@ -1,26 +1,9 @@
 import { ROOM_TYPES } from '../domain/catalog/rooms';
 import type { RoomType } from '../domain/types';
+import { ChipGroup } from './ChipGroup';
 
-interface Props {
-  value: RoomType;
-  onChange: (t: RoomType) => void;
-}
+const OPTIONS = ROOM_TYPES.map((d) => ({ value: d.type, label: d.label, swatch: d.fill }));
 
-export function RoomTypePicker({ value, onChange }: Props) {
-  return (
-    <div className="type-grid" role="radiogroup" aria-label="방 종류">
-      {ROOM_TYPES.map((d) => (
-        <button
-          key={d.type}
-          role="radio"
-          aria-checked={value === d.type}
-          className={`type-chip ${value === d.type ? 'active' : ''}`}
-          onClick={() => onChange(d.type)}
-        >
-          <span className="type-swatch" style={{ background: d.fill }} />
-          {d.label}
-        </button>
-      ))}
-    </div>
-  );
+export function RoomTypePicker({ value, onChange }: { value: RoomType; onChange: (t: RoomType) => void }) {
+  return <ChipGroup options={OPTIONS} value={value} onChange={onChange} label="방 종류" />;
 }

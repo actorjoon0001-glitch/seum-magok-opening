@@ -2,6 +2,9 @@ import { rectFromPoints, rectsOverlap, snap } from './geometry';
 import { roomTypeDef } from './catalog/rooms';
 import { newId } from './ids';
 import { josa } from './korean';
+import { carryFurniture, carryOpenings } from './attachments';
+import { pruneOpenings } from './prune';
+import { rectContainsPoint } from './geometry';
 import type { Id, Plan, Rect, Room, RoomType } from './types';
 
 /** 방 최소 크기 mm */
@@ -84,14 +87,25 @@ export function updateRoom(plan: Plan, id: Id, patch: RoomPatch): PlanResult {
     if (!check.ok) return check;
   }
   if (!next.name.trim()) return { ok: false, reason: '방 이름을 입력해 주세요.' };
-  return { ok: true, plan: { ...plan, rooms: plan.rooms.map((r) => (r.id === id ? next : r)) } };
+  let result: Plan = { ...plan, rooms: plan.rooms.map((r) => (r.id === id ? next : r)) };
+  if (geometryChanged) {
+    result = {
+      ...result,
+      openings: carryOpenings(plan.openings, current, next),
+      furniture: carryFurniture(plan.furniture, current, next),
+    };
+    result = pruneOpenings(result);
+  }
+  return { ok: true, plan: result };
 }
 
-/** 방 삭제 + 그 방이 걸린 오픈벽 정리 */
+/** 방 삭제 + 그 방이 걸린 오픈벽, 방 안 가구, 벽이 사라진 창·문 정리 */
 export function removeRoom(plan: Plan, id: Id): Plan {
-  return {
+  const room = plan.rooms.find((r) => r.id === id);
+  return pruneOpenings({
     ...plan,
     rooms: plan.rooms.filter((r) => r.id !== id),
     openWalls: plan.openWalls.filter(([a, b]) => a !== id && b !== id),
-  };
+    furniture: room ? plan.furniture.filter((f) => !rectContainsPoint(room, f.x, f.y)) : plan.furniture,
+  });
 }
