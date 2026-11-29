@@ -1,0 +1,25 @@
+:root {
+  --brand: #1f4e79;
+  --brand-600: #183f62;
+  --brand-50: #eaf1f8;
+  --accent: #f2a900;
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --line: #dde1e6;
+  --text: #1c2430;
+  --text-sub: #5d6876;
+  --radius: 10px;
+  --topbar-h: 56px;
+  --font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button, input, select { font: inherit; color: inherit; }

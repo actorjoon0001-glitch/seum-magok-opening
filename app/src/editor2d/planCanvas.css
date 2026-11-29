@@ -1,0 +1,28 @@
+.plan-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fafbfc;
+  touch-action: none;
+  user-select: none;
+}
+.plan-svg { display: block; width: 100%; height: 100%; cursor: grab; }
+.plan-svg:active { cursor: grabbing; }
+.room { cursor: pointer; }
+.room-label { fill: var(--text); font-weight: 600; pointer-events: none; }
+.room-area { fill: var(--text-sub); font-weight: 400; }
+.canvas-controls {
+  position: absolute; right: 12px; bottom: 12px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.canvas-controls button {
+  width: 40px; height: 40px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface);
+  font-size: 18px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.canvas-scale {
+  position: absolute; left: 12px; bottom: 12px;
+  font-size: 12px; color: var(--text-sub);
+  background: rgba(255,255,255,.85); padding: 4px 8px; border-radius: 6px;
+}
