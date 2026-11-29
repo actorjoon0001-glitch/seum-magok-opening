@@ -205,3 +205,4 @@
 .swatch.custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .slider-field { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; font-size: 13px; color: var(--text-sub); }
 .slider-field input { width: 100%; accent-color: var(--brand); }
+.viewer-loading { height: 100%; display: grid; place-items: center; color: var(--text-sub); background: #dfe9f3; }
