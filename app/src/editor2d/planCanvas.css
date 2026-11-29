@@ -7,9 +7,7 @@
   touch-action: none;
   user-select: none;
 }
-.plan-svg { display: block; width: 100%; height: 100%; cursor: grab; }
-.plan-svg:active { cursor: grabbing; }
-.room { cursor: pointer; }
+.plan-svg { display: block; width: 100%; height: 100%; }
 .room-label { fill: var(--text); font-weight: 600; pointer-events: none; }
 .room-area { fill: var(--text-sub); font-weight: 400; }
 .canvas-controls {
@@ -25,4 +23,13 @@
   position: absolute; left: 12px; bottom: 12px;
   font-size: 12px; color: var(--text-sub);
   background: rgba(255,255,255,.85); padding: 4px 8px; border-radius: 6px;
+}
+
+.plan-bg { cursor: grab; }
+.tool-room .plan-svg, .tool-room .plan-bg, .tool-room .room { cursor: crosshair; }
+.tool-select .room { cursor: move; }
+.canvas-hint {
+  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+  background: var(--brand); color: #fff; font-size: 13px; font-weight: 600;
+  padding: 6px 14px; border-radius: 999px; pointer-events: none;
 }

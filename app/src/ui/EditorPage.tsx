@@ -5,10 +5,13 @@ import { TopBar } from './TopBar';
 import { ToolBar } from './ToolBar';
 import { PropertiesPanel } from './PropertiesPanel';
 import { AreaBar } from './AreaBar';
+import { Toast } from './Toast';
+import { useShortcuts } from './useShortcuts';
 import './editor.css';
 
 export function EditorPage() {
   const viewMode = useEditor((s) => s.viewMode);
+  useShortcuts();
   return (
     <div className="editor">
       <TopBar />
@@ -26,6 +29,7 @@ export function EditorPage() {
             </div>
           )}
           <AreaBar />
+          <Toast />
         </main>
         <PropertiesPanel />
       </div>
