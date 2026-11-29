@@ -13,6 +13,10 @@ export function TopBar() {
   const setCustomerName = useEditor((s) => s.setCustomerName);
   const viewMode = useEditor((s) => s.viewMode);
   const setViewMode = useEditor((s) => s.setViewMode);
+  const canUndo = useEditor((s) => s.history.past.length > 0);
+  const canRedo = useEditor((s) => s.history.future.length > 0);
+  const undo = useEditor((s) => s.undo);
+  const redo = useEditor((s) => s.redo);
 
   return (
     <header className="topbar">
@@ -33,8 +37,8 @@ export function TopBar() {
 
       <div className="topbar-actions">
         <div className="history-btns">
-          <button className="icon-btn" disabled title="되돌리기">↶</button>
-          <button className="icon-btn" disabled title="다시하기">↷</button>
+          <button className="icon-btn" disabled={!canUndo} onClick={undo} title="되돌리기 (Ctrl+Z)" aria-label="되돌리기">↶</button>
+          <button className="icon-btn" disabled={!canRedo} onClick={redo} title="다시하기 (Ctrl+Shift+Z)" aria-label="다시하기">↷</button>
         </div>
         <div className="segmented" role="tablist" aria-label="보기 방식">
           {VIEW_MODES.map(({ mode, label }) => (

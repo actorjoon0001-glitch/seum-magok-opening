@@ -43,11 +43,16 @@ export interface Opening {
   height: number;
   /** 창대 높이 (문은 0) */
   sill: number;
+  /** 여닫이: 경첩 쪽 (벽 시작점/끝점) */
+  hinge?: 'start' | 'end';
+  /** 여닫이: 열리는 방향 (벽에 수직인 축의 -/+ 쪽) */
+  swing?: 1 | -1;
 }
 
 export interface Furniture {
   id: Id;
   kind: string;
+  /** 중심 좌표 mm */
   x: number;
   y: number;
   /** 도 단위, 90 단위 회전 */

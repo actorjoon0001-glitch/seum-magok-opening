@@ -30,7 +30,7 @@ export function usePanZoom(containerRef: React.RefObject<HTMLElement>, fitTarget
   }, [containerRef]);
 
   const fit = useCallback(() => {
-    if (fitTarget && size.width > 0) setViewport(fitRect(fitTarget, size.width, size.height, 72));
+    if (fitTarget && size.width > 0) setViewport(fitRect(fitTarget, size.width, size.height, 24));
   }, [fitTarget, size.width, size.height]);
 
   // 처음 크기가 잡히면 한 번 맞춤
