@@ -51,4 +51,40 @@ npm run build    # 타입 검사 + 배포 빌드 (dist/)
 - [x] 9단계 지붕 끄기, 실내 걷기(벽 충돌, 문 통과, 화면 버튼), 계절·시간대 햇빛
 - [x] 10단계 기본 평면 6종(모듈러·전원주택·체류형 쉼터), 시리즈 탭·검색, 클릭 즉시 편집, 빈 도면
 - [x] 11단계 저장·불러오기(이 기기 / Supabase), 이메일 로그인, 내 프로젝트·고객명·메모, 보기 전용 공유 링크
-- [ ] 12단계 반응형 마무리·자동 배포
+- [x] 12단계 데스크톱·태블릿·휴대폰 화면 정리, 자동 배포 설정, CI(테스트·빌드)
+
+## 배포 (GitHub 저장소 연결 자동 배포)
+
+`main` 에 머지되면 자동으로 빌드·배포됩니다. 처음 한 번만 아래처럼 연결하세요.
+(루트의 개업식 초청장 페이지와는 **별도 사이트**로 만듭니다.)
+
+### Netlify
+1. Netlify → Add new site → Import an existing project → GitHub → 이 저장소 선택
+2. **Base directory: `app`** (Build command·Publish directory 는 `app/netlify.toml` 이 채움)
+3. (선택) Site settings → Environment variables 에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+4. Deploy
+
+### Vercel
+1. Vercel → Add New → Project → 이 저장소 Import
+2. **Root Directory: `app`** (Framework: Vite 자동 인식, `app/vercel.json` 사용)
+3. (선택) Environment Variables 에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+4. Deploy
+
+## Supabase 연결 (로그인·기기 간 동기화)
+
+환경변수가 없으면 프로젝트는 **이 기기 브라우저**에 저장되고, 공유 링크는 도면을 링크 안에 담아 서버 없이 동작합니다.
+
+1. supabase.com 에서 프로젝트 생성
+2. SQL Editor 에 `supabase/schema.sql` 붙여 넣고 실행 (테이블·본인만 접근 권한·공유 함수)
+3. Authentication → URL Configuration → Site URL 에 배포 주소 등록 (이메일 로그인 링크가 돌아올 곳)
+4. Project Settings → API 의 URL·anon key 를 배포 서비스 환경변수에 넣고 다시 배포
+   - 로컬 개발은 `app/.env.local` 에 같은 값 (`.env.example` 참고)
+
+## 2차 기능 연결 지점
+| 기능 | 붙일 곳 |
+|---|---|
+| 위성 지도·대지 배치·건폐율 | 새 `src/site/` 모듈, `Plan` 에 `site` 필드 추가 |
+| 제품 GLB 모델 | `Template.modelUrl` 추가, `viewer3d/buildHouse` 에서 외관을 GLB 로 대체 |
+| 360° 실사 | `Template.panoramas`, 공유 화면 탭 추가 |
+| 견적서·계약 PDF | `domain/area`·가구·창호 수량 집계 → PDF 생성 모듈 |
+| 관리자(템플릿·자재) | `templates/catalog`·`catalog/*` 를 Supabase 테이블로 이전 |

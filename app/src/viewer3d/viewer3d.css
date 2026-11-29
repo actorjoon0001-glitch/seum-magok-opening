@@ -44,6 +44,10 @@
 .walk-pad button:active { background: var(--brand-50); }
 
 @media (max-width: 640px) {
-  .viewer3d-sun { bottom: auto; top: 56px; }
+  .viewer3d-toolbar { left: 8px; top: 8px; right: 8px; gap: 6px; }
+  .chip-toggle { height: 32px; padding: 0 10px; font-size: 12px; }
+  .viewer3d-sun { left: 8px; bottom: 8px; width: calc(100% - 16px); padding: 8px 10px; }
+  .walk-pad { bottom: 92px; right: 10px; grid-template-columns: repeat(3, 46px); }
+  .walk-pad button { height: 46px; }
   .walk-hint { display: none; }
 }
