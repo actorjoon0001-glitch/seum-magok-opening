@@ -6,7 +6,8 @@ import { addFurniture, furnishRoom, makeFurniture, removeFurniture, updateFurnit
 import { setWallOpen, type Wall } from '../domain/walls';
 import { createHistory, pushHistory, redo, undo, type History } from '../domain/history';
 import { newId } from '../domain/ids';
-import { samplePlan } from '../templates/sample';
+import { findTemplate } from '../templates/catalog';
+import { emptyPlan } from '../domain/defaults';
 
 export type ViewMode = '2d' | '3d' | 'split';
 export type Tool = 'select' | 'room' | 'window' | 'door' | 'furniture';
@@ -22,6 +23,7 @@ export interface EditorState {
   plan: Plan;
   /** 현재 편집 중인 프로젝트 (저장 전이면 null) */
   projectId: Id | null;
+  templateId: string | null;
   customerName: string;
   memo: string;
   dirty: boolean;
@@ -47,7 +49,7 @@ export interface EditorState {
   notify: (text: string, kind?: Notice['kind']) => void;
 
   /** 새 평면 불러오기 (기록 초기화) */
-  loadPlan: (plan: Plan, meta?: { projectId?: Id | null; customerName?: string; memo?: string }) => void;
+  loadPlan: (plan: Plan, meta?: { projectId?: Id | null; templateId?: string | null; customerName?: string; memo?: string }) => void;
   markSaved: (projectId: Id) => void;
   /** 모든 도면 변경은 여기를 거쳐 되돌리기 기록에 남는다 */
   commitPlan: (next: Plan) => void;
@@ -75,7 +77,7 @@ export interface EditorState {
 
 let noticeSeq = 0;
 
-const initial = samplePlan();
+const initial = findTemplate('modular-20')?.createPlan() ?? emptyPlan();
 
 export const useEditor = create<EditorState>((set, get) => {
   const fail = (reason: string) => {
@@ -87,6 +89,7 @@ export const useEditor = create<EditorState>((set, get) => {
     history: createHistory(initial),
     plan: initial,
     projectId: null,
+    templateId: null,
     customerName: '',
     memo: '',
     dirty: false,
@@ -118,6 +121,7 @@ export const useEditor = create<EditorState>((set, get) => {
         history: createHistory(plan),
         plan,
         projectId: meta.projectId ?? null,
+        templateId: meta.templateId ?? null,
         customerName: meta.customerName ?? '',
         memo: meta.memo ?? '',
         dirty: false,
