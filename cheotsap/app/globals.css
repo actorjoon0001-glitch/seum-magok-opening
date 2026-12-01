@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Noto Sans KR", "Malgun Gothic", sans-serif;
+
+  /* 메인: 짙은 남색 */
+  --color-navy-950: #0a1530;
+  --color-navy-900: #0f1f3d;
+  --color-navy-800: #162a52;
+  --color-navy-700: #1f3a6b;
+  --color-navy-600: #2c4c86;
+  --color-navy-100: #dde5f2;
+  --color-navy-50: #f1f4fa;
+
+  /* 포인트: 주황 */
+  --color-accent-300: #fdba74;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f26b1d;
+  --color-accent-600: #c94a0b; /* 흰 글씨 대비 확보용 버튼 색 */
+  --color-accent-700: #a63d0a;
+  --color-accent-50: #fff4ec;
+
+  --color-ink: #1b2333;
+  --color-muted: #4a5568;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* 40~60대 사용자 기준: 기본 글자 크기를 키움 */
+  font-size: 17px;
+  -webkit-text-size-adjust: 100%;
+}
+@media (min-width: 768px) {
+  html { font-size: 18px; }
+}
+
+body {
+  @apply bg-white text-ink font-sans antialiased;
+  word-break: keep-all;
+  line-height: 1.7;
+}
+
+/* 고정 헤더에 가리지 않도록 */
+section[id] { scroll-margin-top: 4.5rem; }
+
+:focus-visible {
+  outline: 3px solid var(--color-accent-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
